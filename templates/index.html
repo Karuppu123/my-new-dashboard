@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My Main Dashboard</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 40px; }
+    .btn {
+      padding: 12px 24px;
+      font-size: 16px;
+      background-color: #2563eb;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .btn:hover { background-color: #1d4ed8; }
+  </style>
+</head>
+<body>
+
+  <h1>My Main Dashboard</h1>
+  <p>Click below to open the live NSE All Stocks tracker:</p>
+
+  <!-- Button linking to your Vercel app -->
+  <a href="{{ stock_url }}" target="_blank" rel="noopener noreferrer">
+      <button class="btn" onclick="showStocks()">Load NSE Live Stocks</button>
+
+  <div id="stock-container" style="margin-top: 20px;"></div>
+
+  <script>
+    function showStocks() {
+      const container = document.getElementById("stock-container");
+      container.innerHTML = `
+        <iframe 
+          src="{{ stock_url }}" 
+          width="100%" 
+          height="800px" 
+          style="border: 1px solid #ddd; border-radius: 8px;">
+        </iframe>
+      `;
+    }
+  </script>
+    
+  </a>
+
+</body>
+</html>
